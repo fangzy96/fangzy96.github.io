@@ -2,6 +2,10 @@
   url: https://icml.cc/
   color: "#b31b1b"
 
+"EACL":
+  url: https://aclanthology.org/
+  color: "#c8102e"
+
 "TMLR":
   url: https://jmlr.org/tmlr/
   color: "#1f77b4"
