@@ -1,16 +1,20 @@
 metadata:
-  last_updated: '2026-10-06'
+  last_updated: '2026-11-29'
 papers:
+  5wYTZt0AAAAJ:yB1At4FlUx8C:
+    citations: 2
+    title: 'Latent-MOPD: Latent Multi-Teacher On-Policy Distillation'
+    year: '2026'
   5wYTZt0AAAAJ:nrtMV_XWKgEC:
     citations: 0
     title: 'PR-OPD: Privileged Representation On-policy Self-Distillation for Agentic Reinforcement Learning'
     year: '2026'
   5wYTZt0AAAAJ:9Nmd_mFXekcC:
-    citations: 0
+    citations: 4
     title: 'LastOPD: Taming Collapse in Latent On-Policy Distillation'
     year: '2026'
   5wYTZt0AAAAJ:uJ-U7cs_P_0C:
-    citations: 0
+    citations: 2
     title: 'TimeEvo: Failure-Driven Self-Evolution of a Time Series Agent'
     year: '2026'
   5wYTZt0AAAAJ:eJXPG6dFmWUC:
@@ -18,15 +22,15 @@ papers:
     title: 'DrugLM: A unified framework to enhance drug–target interaction prediction by incorporating textual embeddings via language models'
     year: '2026'
   5wYTZt0AAAAJ:SP6oXDckpogC:
-    citations: 3
+    citations: 4
     title: 'A Closer Look on Memorization in Tabular Diffusion Model: A Data-Centric Perspective'
     year: '2026'
   5wYTZt0AAAAJ:VOx2b1Wkg3QC:
-    citations: 0
+    citations: 2
     title: 'A Novel Wearables-Based Sleep Quality Index to Quantify Postoperative Sleep Quality'
     year: '2026'
   5wYTZt0AAAAJ:fQNAKQ3IYiAC:
-    citations: 1
+    citations: 2
     title: 'Dataset-Level Metrics Attenuate Non-Determinism: A Fine-Grained Non-Determinism Evaluation in Diffusion Language Models'
     year: '2026'
   5wYTZt0AAAAJ:LPZeul_q3PIC:
@@ -38,7 +42,7 @@ papers:
     title: 'Joint Learning of Drug–Drug Combination and Drug–Drug Interaction via Coupled Tensor–Tensor Factorization with Side Information'
     year: '2026'
   5wYTZt0AAAAJ:8AbLer7MMksC:
-    citations: 0
+    citations: 1
     title: 'Implementation Framework to Increase Patient Adherence in Clinical Trials Utilizing Wearable Devices'
     year: '2025'
   5wYTZt0AAAAJ:geHnlv5EZngC:
@@ -54,7 +58,7 @@ papers:
     title: 'Dual-modality representation learning for molecular property prediction'
     year: '2025'
   5wYTZt0AAAAJ:sSrBHYA8nusC:
-    citations: 10
+    citations: 13
     title: 'Understanding and mitigating memorization in diffusion models for tabular data'
     year: '2025'
   5wYTZt0AAAAJ:uWQEDVKXjbEC:
@@ -66,6 +70,6 @@ papers:
     title: 'Detection of opioid users from Reddit posts via an attention-based bidirectional recurrent neural network'
     year: '2024'
   5wYTZt0AAAAJ:u-x6o8ySG0sC:
-    citations: 24
+    citations: 31
     title: 'A pilot study using machine learning algorithms and wearable technology for the early detection of postoperative complications after cardiothoracic surgery'
     year: '2024'
