@@ -1,6 +1,10 @@
 metadata:
   last_updated: '2026-11-29'
 papers:
+  5wYTZt0AAAAJ:uc_IGeMz5qoC:
+    citations: 0
+    title: 'PersonaAgent: Retrieval-Augmented Transaction Anomaly Scoring with Refreshable Multi-Entity Persona Memory'
+    year: '2026'
   5wYTZt0AAAAJ:yB1At4FlUx8C:
     citations: 2
     title: 'Latent-MOPD: Latent Multi-Teacher On-Policy Distillation'
