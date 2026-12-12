@@ -1,116 +1,171 @@
-// Sky, lake and meadow, with darker inks for small type.
+// Early summer on the water.
 :root {
-  --global-bg-color: #fcfdff;
-  --global-text-color: #24374b;
-  --global-text-color-light: #4e6274;
-  --global-theme-color: #155d98;
-  --global-hover-color: #98391f;
-  --global-code-bg-color: #eaf2fa;
-  --global-divider-color: #798c9e;
-  --heading: #123858;
-  --field: #46602d;
-  --wash: rgba(244, 251, 255, 0.66);
-  --sky-top: #bbdcf5;
-  --nav-accent: #65200d;
-  --landscape: url("../img/scenery/day.webp");
-  --small-landscape: url("../img/scenery/day-small.webp");
-  --body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
-  --display: "Alegreya", "Palatino Linotype", Palatino, "Book Antiqua", serif;
-  --brush: url("../img/scenery/brush.webp");
+  font-size: clamp(1rem, 0.575rem + 0.55vw, 1.5rem);
   scroll-padding-top: 5rem;
+  --body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --display: "Alegreya", "Palatino Linotype", Palatino, serif;
+  --global-bg-color: #fffaf2;
+  --global-text-color: #20374c;
+  --global-text-color-light: #3c526a;
+  --global-theme-color: #075783;
+  --global-hover-color: #95361e;
+  --global-code-bg-color: #e0e8ec;
+  --global-divider-color: #687e92;
+  --heading: #173551;
+  --accent: #a13c21;
+  --line: #62799459;
+  --shallows: #fffaf1;
+  --deep: #e7eff5;
+  --nav: #256286;
+  --veil: #1f587de0;
+  --nav-ink: #fff9ee;
+  --nav-accent: #ffebcd;
+  --glaze: #fffbf3e8;
+  --tint: 0.045;
+  --edge: 0.8;
 }
 
 html[data-theme="dark"] {
-  --global-bg-color: #0e1f35;
-  --global-text-color: #dee8f5;
-  --global-text-color-light: #b3c6dd;
-  --global-theme-color: #93cbff;
-  --global-hover-color: #ffcf83;
-  --global-code-bg-color: #193552;
-  --global-divider-color: #829db9;
-  --heading: #fff5dc;
-  --field: #ffcd82;
-  --wash: rgba(6, 28, 58, 0.91);
-  --sky-top: #0c2444;
-  --nav-accent: #ffe6b3;
-  --landscape: url("../img/scenery/dusk.webp");
-  --small-landscape: url("../img/scenery/dusk-small.webp");
+  --global-bg-color: #152943;
+  --global-text-color: #f7f4ed;
+  --global-text-color-light: #d5dfed;
+  --global-theme-color: #a5d5f3;
+  --global-hover-color: #ffdbad;
+  --global-code-bg-color: #253953;
+  --global-divider-color: #92a9be;
+  --heading: #fff4de;
+  --accent: #ffbb94;
+  --line: #a5b5cc69;
+  --shallows: #192f50;
+  --deep: #112440;
+  --nav: #0b2a52;
+  --veil: #0b2a52ea;
+  --nav-ink: #fff8eb;
+  --nav-accent: #ffe1ab;
+  --glaze: #182b46e6;
+  --tint: 0.15;
+  --edge: 0.86;
+}
+
+@mixin harbour($light) {
+  @each $part in quay, tide, lamp, skiff, signal, house {
+    --#{$part}: url("../img/scenery/#{$part}-#{$light}.webp");
+  }
+
+  @media (max-width: 649px) {
+    --quay: url("../img/scenery/small-#{$light}.webp");
+  }
+}
+
+:root {
+  @include harbour(sun);
+}
+
+html[data-theme="dark"] {
+  @include harbour(moon);
 }
 
 :root,
 html[data-theme="dark"] {
   --global-card-bg-color: var(--global-bg-color);
   --global-hover-text-color: var(--global-bg-color);
-  --global-back-to-top-bg-color: var(--heading);
+  --global-back-to-top-bg-color: var(--global-theme-color);
   --global-back-to-top-text-color: var(--global-bg-color);
 }
 
-// The fixed navigation looks through the very same patch of sky as the banner.
-// Keep the wash and image sizes independent of the navbar's collapsed height.
+// The water repeats along the document, independently of the height of a
+// bibliography or an open BibTeX entry. Keep detail out of the reading area.
 body.fixed-top-nav {
-  --scene: var(--landscape);
-  --painting-height: max(45vw, 40rem);
-  --banner-height: clamp(8rem, 10vw, 11rem);
-  --bank: max(3rem, 5.8vw);
-  --edge: clamp(1.25rem, 2.6vw, 3rem);
-  --sky: linear-gradient(var(--wash), transparent), var(--scene);
-  --sky-size: 100% 9rem, auto var(--painting-height);
+  --measure: min(91%, clamp(56rem, 56% + 12rem, 69rem));
+  --margin: calc((100% - var(--measure)) / 2);
+  --sky-paint: linear-gradient(var(--veil), var(--veil)), var(--tide) center top / max(100%, 56rem) auto;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  position: relative;
+  isolation: isolate;
   padding-top: 0;
-  font: 400 1.0625rem/1.55 var(--body);
+  font: 400 1rem/1.55 var(--body);
+  overflow-wrap: break-word;
+  background: linear-gradient(var(--shallows) 12rem, var(--global-bg-color) 38%, var(--deep));
+
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    pointer-events: none;
+    background: var(--tide) center top / max(100%, 56rem) auto repeat-y;
+    mask-image: linear-gradient(
+      90deg,
+      rgba(0, 0, 0, var(--edge)),
+      rgba(0, 0, 0, var(--tint)) var(--margin),
+      rgba(0, 0, 0, var(--tint)) calc(100% - var(--margin)),
+      rgba(0, 0, 0, var(--edge))
+    );
+  }
+}
+
+body > header {
+  min-height: 3.8rem;
+
+  // Continue the navigation wash down into the water on section pages.
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: -1; // Keep the dissolving edge behind the name.
+    inset: 0 0 auto;
+    height: 6rem;
+    background: var(--sky-paint);
+    background-color: var(--nav);
+    mask-image: linear-gradient(black 3.8rem, transparent);
+  }
 }
 
 body:has(.profile) {
-  --banner-height: max(29.5vw, 17.5rem);
-  --painting-height: var(--banner-height);
-  --sky-size: 100% 9rem, 100% var(--painting-height);
-}
+  --height: clamp(19rem, min(36vw, 58vh), 48rem);
+  --frame: clamp(var(--height) - 2.6rem, 29vw, var(--height) * 1.14);
+  // Both layers use the same coordinates, even in the fixed navigation.
+  --wash-height: clamp(4rem, var(--frame) - var(--height) + 6.6rem, 7.5rem);
+  --sky-paint: linear-gradient(var(--veil) 2.65rem, transparent var(--wash-height)) top / 100% var(--wash-height) no-repeat,
+    var(--quay) center calc(var(--height) - var(--frame)) / 100% var(--frame) no-repeat;
 
-body > header::before,
-.navbar.navbar-light {
-  background: var(--sky);
-  background-color: var(--sky-top);
-  background-position: center top, 22% top;
-  background-repeat: no-repeat;
-  background-size: var(--sky-size);
-}
-
-body > header::before {
-  content: "";
-  display: block;
-  height: var(--banner-height);
-  mask:
-    linear-gradient(black, black) top / 100% calc(100% - var(--edge) + 1px) no-repeat,
-    var(--brush) bottom / 100% var(--edge) no-repeat;
+  > header::before {
+    display: block;
+    position: relative;
+    height: var(--height);
+    mask-image: linear-gradient(black 75%, transparent 100%);
+    margin-bottom: calc(var(--height) * -0.1);
+  }
 }
 
 .container,
 .navbar > .container {
-  padding-inline: clamp(1.25rem, 4vw, 2rem);
+  padding: 0;
+  width: var(--measure);
+  max-width: none;
 }
 
 [role="main"] {
   flex: 1;
 }
 
-// The theme's spacing helper uses an important declaration in this layer.
 @layer components {
   .container.mt-5 {
-    margin-top: clamp(1rem, 1.65vw, 1.75rem) !important;
+    margin-top: 0.8rem !important;
   }
 }
 
 a {
-  text-underline-offset: 0.16em;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 0.07em;
 }
 
 body :focus-visible,
 body .btn:focus-visible,
 #bibsearch:focus-visible {
-  outline: 3px solid var(--global-hover-color);
-  outline-offset: 3px;
+  outline: 0.15rem solid var(--global-hover-color);
+  outline-offset: 0.18rem;
 }
 
 ::highlight(search) {
@@ -118,15 +173,17 @@ body .btn:focus-visible,
   color: var(--global-bg-color);
 }
 
+// Paint the same strip of sky in the fixed navigation so scrolling content stays behind it.
 .navbar.navbar-light {
+  --global-text-color: var(--nav-ink);
+  --global-theme-color: var(--nav-accent);
+  --global-hover-color: var(--nav-accent);
+  background: var(--sky-paint);
+  background-color: var(--nav);
   padding: 0.65rem 0;
   border: 0;
   opacity: 1;
-  font-size: 1rem;
-  font-weight: 600;
-  line-height: 1.4;
-  --global-theme-color: var(--heading);
-  --global-hover-color: var(--nav-accent);
+  font: 600 1rem/1.4 var(--body);
 
   .navbar-brand.title {
     font: 700 1.4rem/1.2 var(--display);
@@ -136,10 +193,10 @@ body .btn:focus-visible,
     font-size: 1.3rem;
   }
 
-  .navbar-nav .nav-item.active > .nav-link {
-    font-weight: 700;
-    text-decoration: underline 2px var(--global-hover-color);
-    text-underline-offset: 0.4em;
+  .navbar-nav .nav-item.active > .nav-link,
+  .nav-item > .nav-link:hover {
+    text-decoration: underline 0.12em;
+    text-underline-offset: 0.38em;
   }
 
   .navbar-toggler {
@@ -163,7 +220,7 @@ ninja-keys {
   --ninja-font-family: var(--body);
   --ninja-text-color: var(--global-text-color);
   --ninja-placeholder-color: var(--global-text-color-light);
-  --ninja-group-text-color: var(--field);
+  --ninja-group-text-color: var(--accent);
   --ninja-secondary-text-color: var(--global-text-color);
   --ninja-secondary-background-color: var(--global-code-bg-color);
   --ninja-selected-background: var(--global-code-bg-color);
@@ -201,39 +258,6 @@ ninja-keys {
   padding-top: 1.5rem;
 }
 
-footer.sticky-bottom {
-  border: 0;
-  position: relative;
-  padding: 2rem 0 0;
-  font-size: 0.9rem;
-  color: var(--global-text-color-light);
-
-  .container {
-    color: inherit;
-    padding-bottom: 1.5rem;
-  }
-
-  // The last few inches of the painting close the page.
-  &::before,
-  &::after {
-    content: "";
-    display: block;
-  }
-
-  &::before {
-    position: absolute;
-    inset: auto 0 calc(var(--bank) - var(--edge) + 1px);
-    height: var(--edge);
-    background: var(--global-bg-color);
-    mask: var(--brush) center / 100% 100%;
-  }
-
-  &::after {
-    height: var(--bank);
-    background: var(--scene) center bottom / max(100%, 40rem) auto no-repeat;
-  }
-}
-
 // Introduction
 .post-title,
 .post h2 {
@@ -241,11 +265,11 @@ footer.sticky-bottom {
   margin: 0;
   text-wrap: balance;
   text-transform: capitalize;
-  color: var(--field);
+  color: var(--accent);
 }
 
 .post-title {
-  font-size: clamp(2.5rem, 4.2vw, 3.75rem);
+  font-size: clamp(2.5rem, 4.2vw, 3.4rem);
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--heading);
@@ -260,14 +284,14 @@ footer.sticky-bottom {
 
 .post-description,
 .desc {
-  font-size: 1.0625rem;
+  font-size: 1rem;
   color: var(--global-text-color-light);
   text-wrap: pretty;
   margin: 0 0 1.6rem;
 }
 
 .desc {
-  font-size: 1.175rem;
+  font-size: 1.14rem;
   font-weight: 600;
   margin-bottom: 1.15rem;
 }
@@ -277,10 +301,11 @@ footer.sticky-bottom {
 .news .table a,
 footer a {
   text-decoration: underline;
-  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 70%, transparent);
 
   &:hover {
     color: var(--global-hover-color);
+    text-decoration-thickness: 0.13em;
   }
 }
 
@@ -307,21 +332,22 @@ footer a {
   align-self: start;
   width: 100%;
   position: relative;
-  margin: -4.5rem 0 1.5rem;
+  margin: -3.2rem 0 1.5rem;
 
   figure {
     margin: 0;
   }
 
   img {
-    border-radius: 50% 50% 3px 3px / 40% 40% 3px 3px;
-    border: 6px solid var(--global-bg-color);
-    box-shadow: none;
+    border-radius: 50% 50% 0.18rem 0.18rem / 40% 40% 0.18rem 0.18rem;
+    border: 0.27rem solid var(--global-bg-color);
+    box-shadow: 0 0 0 0.08rem var(--global-divider-color), 0 0 0 0.27rem var(--global-bg-color);
   }
 
   .more-info {
     margin: 0;
-    font: 600 1.125rem var(--display);
+    padding-top: 0.5rem;
+    font: 600 1.1rem var(--display);
     color: var(--global-text-color-light);
     text-align: center;
 
@@ -336,7 +362,8 @@ footer a {
 // headings occupy a narrow column below the introduction.
 .post:has(.profile) {
   display: grid;
-  grid-template-columns: 12rem minmax(0, 1fr) 24%;
+  grid-template-columns: 12rem minmax(0, 1fr) 23%;
+  grid-template-rows: auto 1fr; // Spare height beside the portrait falls below the biography.
 
   article,
   .clearfix {
@@ -368,7 +395,15 @@ footer a {
   padding: 1.25rem 1.5rem 1.25rem 0;
 
   a {
-    text-decoration: underline 1px;
+    text-decoration: none;
+    background: linear-gradient(91deg, currentColor 15%, color-mix(in srgb, currentColor 42%, transparent) 94%, transparent)
+      left bottom / 100% 0.065em no-repeat;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+
+    &:hover {
+      color: var(--global-theme-color) !important;
+    }
   }
 
   + * {
@@ -425,8 +460,9 @@ footer a {
 .news {
   .table-responsive[style] {
     max-height: var(--news-height, 16.5rem) !important;
-    // Fade the last visible item so it is clear that the list scrolls.
+    // Fade into the water to show that the list scrolls.
     padding-bottom: 2rem;
+    scroll-padding-bottom: 3rem;
     mask: linear-gradient(black calc(100% - 3rem), transparent);
     scrollbar-color: var(--global-divider-color) var(--global-code-bg-color);
     scrollbar-width: thin;
@@ -440,15 +476,16 @@ footer a {
 
     th,
     td {
-      padding: 0 1rem 0.9rem 0;
+      padding: 0.45rem 1rem 0.45rem 0;
+      border-bottom: 1px dashed var(--line);
     }
 
     th {
-      width: 8rem !important;
+      width: 7.4rem !important;
       font-weight: 600;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
-      color: var(--global-text-color-light);
+      color: var(--accent);
     }
 
     em {
@@ -460,9 +497,14 @@ footer a {
 // Shared bibliography
 #bibsearch {
   color: var(--global-text-color);
-  background: var(--global-bg-color);
+  background: var(--glaze);
+  font: inherit;
+  width: 100%;
+  max-width: 28rem;
+  padding: 0.55rem 0.9rem;
   border: 1px solid var(--global-divider-color);
-  border-radius: 2px;
+  border-radius: 0.24rem 0.45rem 0.25rem 0.4rem;
+  border-bottom-width: 0.14rem;
   box-shadow: none;
   margin: 0;
 
@@ -477,7 +519,7 @@ footer a {
     text-align: left;
     margin: 2rem 0 1rem;
     font-size: 2rem;
-    color: var(--field);
+    color: var(--accent);
     border: 0;
     padding: 0;
   }
@@ -489,7 +531,12 @@ footer a {
       margin: 0 0 1.8rem;
     }
 
+    .row {
+      margin-inline: 0;
+    }
+
     .col-sm-10 {
+      padding-inline: 0;
       max-width: 100%;
       flex: 0 0 100%;
       min-width: 0;
@@ -526,28 +573,33 @@ footer a {
       display: inline-flex;
       align-items: center;
       vertical-align: middle;
-      gap: 1rem;
+      gap: 0.45rem;
       padding: 0;
-      margin: 0.2rem 0.85rem 0 0;
+      margin: 0.5rem 0.7rem 0 0;
     }
 
     // Keep white citation counts legible against the blue badge.
     li .badges img {
-      filter: brightness(0.76) contrast(1.95) saturate(0.8);
+      height: 1.32rem;
+      width: auto;
+      filter: brightness(0.75) contrast(2) saturate(0.64);
     }
 
     li .links a.btn {
       margin: 0;
-      padding: 0.25rem 0;
-      border: 0;
+      padding: 0.17rem 0.58rem;
+      border: 1px solid var(--global-divider-color);
+      border-radius: 0.32rem 0.2rem 0.35rem 0.23rem;
       color: var(--global-theme-color);
-      text-decoration: underline 1px;
-      font-size: 1rem;
+      background: var(--glaze);
+      font-size: 0.92rem;
       font-weight: 600;
       cursor: pointer;
 
-      &:hover {
-        color: var(--global-hover-color);
+      &:hover,
+      &:focus-visible {
+        background: var(--global-theme-color);
+        color: var(--global-bg-color);
       }
     }
 
@@ -572,6 +624,154 @@ footer a {
         font-weight: 600;
       }
     }
+  }
+}
+
+// A wash of reflected light closes even the shortest page.
+footer.sticky-bottom {
+  border: 0;
+  padding: 0 0 clamp(5rem, 11vw, 16rem);
+  font-size: 0.91rem;
+  background: transparent;
+  position: relative;
+
+  .container {
+    color: var(--global-text-color-light);
+    text-align: center;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: clamp(5rem, 11vw, 16rem);
+    background: var(--tide) center 53% / max(100%, 40rem) auto;
+    mask-image: linear-gradient(transparent, black 92%);
+  }
+}
+
+// The external back-to-top script injects its own style after the site CSS.
+/*! purgecss start ignore */
+body.fixed-top-nav #back-to-top {
+  background: var(--global-back-to-top-bg-color);
+  color: var(--global-back-to-top-text-color);
+  width: 2.6rem;
+  height: 2.6rem;
+  right: 1rem;
+  bottom: 1rem;
+  border: 0.14rem solid var(--global-bg-color);
+  border-radius: 50% 50% 12% 12%;
+  box-shadow: 0 0 0 1px var(--global-back-to-top-bg-color);
+  transition: none;
+
+  &:hover {
+    background: var(--accent);
+  }
+
+  svg {
+    fill: currentColor;
+  }
+}
+
+/*! purgecss end ignore */
+
+// Anchor each painting to its section as the text reflows.
+#education {
+  --object: var(--lamp);
+  --size: min(12rem, var(--margin));
+  --left: calc((var(--margin) - var(--size)) / 2);
+}
+
+#teaching {
+  --object: var(--skiff);
+  --size: min(11rem, var(--margin) * 0.78);
+  --right: calc((var(--margin) - var(--size)) / 2);
+}
+
+.post:has(.profile) h2:has(+ .news) {
+  --object: var(--signal);
+  --size: min(6rem, var(--margin) * 0.54);
+  --left: calc(var(--margin) * 0.25);
+}
+
+.post:has(.profile) h2:has(+ .publications) {
+  --object: var(--house);
+  --size: min(15rem, var(--margin) * 0.85);
+  --right: calc((var(--margin) - var(--size)) / 2);
+  --drift: 6rem;
+}
+
+.post:has(.profile) article h2:not(#experience)::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  left: var(--left, auto);
+  right: var(--right, auto);
+  margin-top: calc(var(--drift, 0rem) - var(--size) * 0.38);
+  width: var(--size);
+  aspect-ratio: 1 / 1.3;
+  background: var(--object) center / contain no-repeat;
+}
+
+// Section pages open directly onto the water.
+.post:not(:has(.profile)) {
+  &:has(#bibsearch) {
+    --object: var(--house);
+  }
+
+  &:has(article > .appointments) {
+    --object: var(--skiff);
+  }
+
+  &:has(.news) {
+    --object: var(--signal);
+  }
+
+  // Keep the Service lamp in the outer margin.
+  &:has(article > h2 + ul) .post-header {
+    position: static;
+
+    &::after {
+      inset: 4.6rem 0 auto auto;
+      width: min(9rem, 20%);
+      height: clamp(4.5rem, 16vw, 11rem);
+    }
+  }
+
+  .post-header {
+    position: relative;
+    padding: 2rem 22% 0.25rem 0;
+    min-height: 11rem;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0 0 0 auto;
+      width: 20%;
+      background: var(--object, var(--lamp)) center / contain no-repeat;
+    }
+  }
+}
+
+// Bring the paintings alongside the headings where the margins narrow.
+@media (max-width: 1100px) {
+  body.fixed-top-nav {
+    --edge: 0.27;
+  }
+
+  .post:has(.profile) article h2:not(#experience)::before {
+    position: static;
+    display: block;
+    margin: 0.75rem 0 0;
+    width: 5.5rem;
+    height: 5rem;
+    background-position: left center;
+  }
+
+  .post:has(.profile) article h2:not(#experience) {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
   }
 }
 
@@ -603,14 +803,6 @@ footer a {
 }
 
 @media (max-width: 759px) {
-  body.fixed-top-nav {
-    --scene: var(--small-landscape);
-  }
-
-  body:has(.profile) {
-    --banner-height: 42vw;
-  }
-
   .post:has(.profile) {
     grid-template-columns: minmax(0, 1fr) min(30vw, 10rem);
 
@@ -629,10 +821,10 @@ footer a {
 
     .profile {
       grid-row: 1;
-      margin: -3rem 0 0;
+      margin: -2.25rem 0 0;
 
       img {
-        border-width: 4px;
+        border-width: 0.18rem;
       }
 
       .more-info {
@@ -682,31 +874,46 @@ footer a {
       padding-inline: 0.2rem;
     }
   }
-}
 
-@media (max-width: 575px) {
-  body.fixed-top-nav {
-    --banner-height: 7rem;
-    --painting-height: 22rem;
-  }
+  .post:has(.profile) article h2:not(#experience) {
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    align-items: center;
+    padding-block: 0.25rem;
 
-  body:has(.profile) {
-    --banner-height: calc(42vw + 2.5rem);
-    --painting-height: 42vw;
-    --sky-size: 100% 5rem, 100% var(--painting-height);
-    --sky: linear-gradient(var(--sky-top) 2.5rem, transparent 4.75rem), var(--scene);
-
-    > header::before,
-    .navbar.navbar-light {
-      background-position: center top, center 2.5rem;
+    &::before {
+      margin: 0;
+      height: 3.6rem;
+      width: 4rem;
+      background-position: center;
+      flex: none;
     }
   }
 
+  .post:not(:has(.profile)) .post-header {
+    padding: 1.2rem 0 0;
+    min-height: auto;
+
+    .post-title {
+      font-size: clamp(2rem, 8vw, 2.5rem);
+      padding-right: 4.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    &::after {
+      top: 0;
+      height: 4.5rem;
+      width: 4.5rem;
+    }
+  }
+}
+
+@media (max-width: 575px) {
   .navbar.navbar-light {
     font-size: 1rem;
 
     &:has([aria-expanded="true"]) {
-      background: var(--global-bg-color);
+      background: var(--nav);
       padding-bottom: 1.5rem;
       box-shadow: 0 0.5rem 1rem rgba(5, 28, 53, 0.14);
     }
@@ -725,19 +932,32 @@ footer a {
 
     th {
       padding-bottom: 0.1rem;
+      border: none;
+    }
+  }
+
+  body:has(.profile) {
+    --height: max(13rem, 50vw + 2rem);
+
+    > header::before {
+      margin-bottom: 0;
     }
   }
 }
 
+// Change the entire palette in one frame, including during the theme switch.
+html.transition,
+html.transition body,
+html.transition *,
+html.transition *::before,
+html.transition *::after {
+  transition-duration: 0s !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html,
-  html.transition,
   html body,
-  html body *,
-  html.transition body,
-  html.transition *,
-  html.transition *::before,
-  html.transition *::after {
+  html body * {
     transition-duration: 0s !important;
     scroll-behavior: auto;
   }

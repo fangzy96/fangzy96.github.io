@@ -1,0 +1,10 @@
+---
+version: 1
+overrides:
+  assets/js/theme.js:
+    owner: al_folio_core
+    gem_version: 1.0.15
+    upstream_path: assets/js/theme.js
+    upstream_sha256: a1a07af6a468a10fc06ff3cf71d30b1b38ae8dc81674e8448c978080bbb78b81
+    local_sha256: 12f08abaef82cd9b01d6c8f4bba0dceb8b0f2b0c747b74b152c1f5f9a340019c
+    acknowledged_at: '2026-12-12'
