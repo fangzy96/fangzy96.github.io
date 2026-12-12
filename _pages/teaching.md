@@ -7,6 +7,7 @@ nav: true
 nav_order: 3
 ---
 
-- **Teaching Assistant**, Introduction to Bioinformatics &nbsp;·&nbsp; Fall 2023
-- **Teaching Assistant**, Data Mining &nbsp;·&nbsp; Spring 2023
-- **Teaching Assistant**, Introduction to Bioinformatics &nbsp;·&nbsp; Fall 2022
+- <span>**Teaching Assistant**, Introduction to Bioinformatics</span> *Fall 2023*
+- <span>**Teaching Assistant**, Data Mining</span> *Spring 2023*
+- <span>**Teaching Assistant**, Introduction to Bioinformatics</span> *Fall 2022*
+{: .appointments}

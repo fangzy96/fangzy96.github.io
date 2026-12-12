@@ -1,15 +1,744 @@
-// Site-specific overrides for fangzy96.github.io
+// Sky, lake and meadow, with darker inks for small type.
+:root {
+  --global-bg-color: #fcfdff;
+  --global-text-color: #24374b;
+  --global-text-color-light: #4e6274;
+  --global-theme-color: #155d98;
+  --global-hover-color: #98391f;
+  --global-code-bg-color: #eaf2fa;
+  --global-divider-color: #798c9e;
+  --heading: #123858;
+  --field: #46602d;
+  --wash: rgba(244, 251, 255, 0.66);
+  --sky-top: #bbdcf5;
+  --nav-accent: #65200d;
+  --landscape: url("../img/scenery/day.webp");
+  --small-landscape: url("../img/scenery/day-small.webp");
+  --body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --display: "Alegreya", "Palatino Linotype", Palatino, "Book Antiqua", serif;
+  --brush: url("../img/scenery/brush.webp");
+  scroll-padding-top: 5rem;
+}
 
-// On phones the profile photo would otherwise span the full width of the screen.
-// Cap it at ~60% and center it so the first screen still shows the bio.
-@media (max-width: 575.98px) {
-  .profile.float-right,
-  .profile.float-left {
-    float: none !important;
-    width: 60%;
-    margin: 0 auto 1.25rem auto;
+html[data-theme="dark"] {
+  --global-bg-color: #0e1f35;
+  --global-text-color: #dee8f5;
+  --global-text-color-light: #b3c6dd;
+  --global-theme-color: #93cbff;
+  --global-hover-color: #ffcf83;
+  --global-code-bg-color: #193552;
+  --global-divider-color: #829db9;
+  --heading: #fff5dc;
+  --field: #ffcd82;
+  --wash: rgba(6, 28, 58, 0.91);
+  --sky-top: #0c2444;
+  --nav-accent: #ffe6b3;
+  --landscape: url("../img/scenery/dusk.webp");
+  --small-landscape: url("../img/scenery/dusk-small.webp");
+}
+
+:root,
+html[data-theme="dark"] {
+  --global-card-bg-color: var(--global-bg-color);
+  --global-hover-text-color: var(--global-bg-color);
+  --global-back-to-top-bg-color: var(--heading);
+  --global-back-to-top-text-color: var(--global-bg-color);
+}
+
+// The fixed navigation looks through the very same patch of sky as the banner.
+// Keep the wash and image sizes independent of the navbar's collapsed height.
+body.fixed-top-nav {
+  --scene: var(--landscape);
+  --painting-height: max(45vw, 40rem);
+  --banner-height: clamp(8rem, 10vw, 11rem);
+  --bank: max(3rem, 5.8vw);
+  --edge: clamp(1.25rem, 2.6vw, 3rem);
+  --sky: linear-gradient(var(--wash), transparent), var(--scene);
+  --sky-size: 100% 9rem, auto var(--painting-height);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding-top: 0;
+  font: 400 1.0625rem/1.55 var(--body);
+}
+
+body:has(.profile) {
+  --banner-height: max(29.5vw, 17.5rem);
+  --painting-height: var(--banner-height);
+  --sky-size: 100% 9rem, 100% var(--painting-height);
+}
+
+body > header::before,
+.navbar.navbar-light {
+  background: var(--sky);
+  background-color: var(--sky-top);
+  background-position: center top, 22% top;
+  background-repeat: no-repeat;
+  background-size: var(--sky-size);
+}
+
+body > header::before {
+  content: "";
+  display: block;
+  height: var(--banner-height);
+  mask:
+    linear-gradient(black, black) top / 100% calc(100% - var(--edge) + 1px) no-repeat,
+    var(--brush) bottom / 100% var(--edge) no-repeat;
+}
+
+.container,
+.navbar > .container {
+  padding-inline: clamp(1.25rem, 4vw, 2rem);
+}
+
+[role="main"] {
+  flex: 1;
+}
+
+// The theme's spacing helper uses an important declaration in this layer.
+@layer components {
+  .container.mt-5 {
+    margin-top: clamp(1rem, 1.65vw, 1.75rem) !important;
   }
-  .profile .more-info {
+}
+
+a {
+  text-underline-offset: 0.16em;
+}
+
+body :focus-visible,
+body .btn:focus-visible,
+#bibsearch:focus-visible {
+  outline: 3px solid var(--global-hover-color);
+  outline-offset: 3px;
+}
+
+::highlight(search) {
+  background-color: var(--global-theme-color);
+  color: var(--global-bg-color);
+}
+
+.navbar.navbar-light {
+  padding: 0.65rem 0;
+  border: 0;
+  opacity: 1;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  --global-theme-color: var(--heading);
+  --global-hover-color: var(--nav-accent);
+
+  .navbar-brand.title {
+    font: 700 1.4rem/1.2 var(--display);
+  }
+
+  .navbar-brand.social {
+    font-size: 1.3rem;
+  }
+
+  .navbar-nav .nav-item.active > .nav-link {
+    font-weight: 700;
+    text-decoration: underline 2px var(--global-hover-color);
+    text-underline-offset: 0.4em;
+  }
+
+  .navbar-toggler {
+    padding: 0.6rem 0 0.4rem 0.8rem;
+
+    .icon-bar {
+      transition: none;
+    }
+  }
+}
+
+.navbar-nav {
+  gap: clamp(0.3rem, 1vw, 1rem);
+}
+
+#search-toggle .nav-link {
+  font-size: 0.9rem;
+}
+
+ninja-keys {
+  --ninja-font-family: var(--body);
+  --ninja-text-color: var(--global-text-color);
+  --ninja-placeholder-color: var(--global-text-color-light);
+  --ninja-group-text-color: var(--field);
+  --ninja-secondary-text-color: var(--global-text-color);
+  --ninja-secondary-background-color: var(--global-code-bg-color);
+  --ninja-selected-background: var(--global-code-bg-color);
+  --ninja-selected-text-color: var(--heading);
+  --ninja-footer-background: var(--global-bg-color);
+
+  // Let the search component truncate long result titles inside the dialog.
+  &::part(ninja-action) {
+    box-sizing: border-box;
+    min-width: 0;
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.navbar-brand.social,
+.social .contact-icons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+
+  a {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.5rem;
+    min-height: 2rem;
+  }
+}
+
+.social .contact-icons {
+  font-size: 1.6rem;
+  gap: 1.3rem;
+  padding-top: 1.5rem;
+}
+
+footer.sticky-bottom {
+  border: 0;
+  position: relative;
+  padding: 2rem 0 0;
+  font-size: 0.9rem;
+  color: var(--global-text-color-light);
+
+  .container {
+    color: inherit;
+    padding-bottom: 1.5rem;
+  }
+
+  // The last few inches of the painting close the page.
+  &::before,
+  &::after {
+    content: "";
+    display: block;
+  }
+
+  &::before {
+    position: absolute;
+    inset: auto 0 calc(var(--bank) - var(--edge) + 1px);
+    height: var(--edge);
+    background: var(--global-bg-color);
+    mask: var(--brush) center / 100% 100%;
+  }
+
+  &::after {
+    height: var(--bank);
+    background: var(--scene) center bottom / max(100%, 40rem) auto no-repeat;
+  }
+}
+
+// Introduction
+.post-title,
+.post h2 {
+  font: 600 1.7rem/1.1 var(--display);
+  margin: 0;
+  text-wrap: balance;
+  text-transform: capitalize;
+  color: var(--field);
+}
+
+.post-title {
+  font-size: clamp(2.5rem, 4.2vw, 3.75rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--heading);
+  margin-bottom: 0.5rem;
+}
+
+.post-title span,
+.navbar-brand span {
+  font-weight: inherit;
+  color: inherit;
+}
+
+.post-description,
+.desc {
+  font-size: 1.0625rem;
+  color: var(--global-text-color-light);
+  text-wrap: pretty;
+  margin: 0 0 1.6rem;
+}
+
+.desc {
+  font-size: 1.175rem;
+  font-weight: 600;
+  margin-bottom: 1.15rem;
+}
+
+.bio a,
+.desc a,
+.news .table a,
+footer a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+
+  &:hover {
+    color: var(--global-hover-color);
+  }
+}
+
+.bio {
+  margin-bottom: 1.5rem;
+
+  p {
+    margin: 0;
+    text-wrap: pretty;
+  }
+
+  p + p {
+    margin-top: 0.85rem;
+  }
+
+  strong {
+    display: inline-block;
+  }
+}
+
+.profile.float-right {
+  grid-column: -2 / -1;
+  grid-row: 1 / 3;
+  align-self: start;
+  width: 100%;
+  position: relative;
+  margin: -4.5rem 0 1.5rem;
+
+  figure {
+    margin: 0;
+  }
+
+  img {
+    border-radius: 50% 50% 3px 3px / 40% 40% 3px 3px;
+    border: 6px solid var(--global-bg-color);
+    box-shadow: none;
+  }
+
+  .more-info {
+    margin: 0;
+    font: 600 1.125rem var(--display);
+    color: var(--global-text-color-light);
     text-align: center;
+
+    p {
+      color: inherit;
+      font-size: inherit;
+    }
+  }
+}
+
+// Let the theme's header, portrait and Markdown share a grid. Section
+// headings occupy a narrow column below the introduction.
+.post:has(.profile) {
+  display: grid;
+  grid-template-columns: 12rem minmax(0, 1fr) 24%;
+
+  article,
+  .clearfix {
+    display: contents;
+  }
+
+  .clearfix::after {
+    content: none;
+  }
+
+  .post-header,
+  .bio {
+    grid-column: 1 / -2;
+    padding-right: clamp(2rem, 4.6vw, 4.25rem);
+  }
+
+  .social {
+    grid-column: 1 / -1;
+  }
+}
+
+.post article:has(> h2 + ul) {
+  display: grid;
+  grid-template-columns: 30% minmax(0, 1fr);
+}
+
+.post article h2:not(.bibliography) {
+  grid-column: 1;
+  padding: 1.25rem 1.5rem 1.25rem 0;
+
+  a {
+    text-decoration: underline 1px;
+  }
+
+  + * {
+    grid-column: 2 / -1;
+    min-width: 0;
+    margin: 0;
+    padding-block: 1.4rem 1.25rem;
+  }
+}
+
+.post article ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+
+  li + li {
+    margin-top: 0.65rem;
+  }
+
+  strong {
+    color: var(--heading);
+  }
+
+  li:has(> strong) {
+    display: grid;
+    grid-template-columns: 3.8rem 1fr;
+
+    strong {
+      color: var(--global-hover-color);
+    }
+  }
+}
+
+.appointments li {
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  align-items: baseline;
+
+  em {
+    flex: none;
+    font-style: normal;
+    font-size: 1rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--global-text-color-light);
+  }
+}
+
+.post article > ul.appointments li {
+  margin-top: 1.25rem;
+}
+
+// The news include sets dimensions inline. Only the homepage scrolls.
+.news {
+  .table-responsive[style] {
+    max-height: var(--news-height, 16.5rem) !important;
+    // Fade the last visible item so it is clear that the list scrolls.
+    padding-bottom: 2rem;
+    mask: linear-gradient(black calc(100% - 3rem), transparent);
+    scrollbar-color: var(--global-divider-color) var(--global-code-bg-color);
+    scrollbar-width: thin;
+  }
+
+  .table {
+    margin: 0;
+    color: var(--global-text-color);
+    background: transparent;
+    font-size: 1rem;
+
+    th,
+    td {
+      padding: 0 1rem 0.9rem 0;
+    }
+
+    th {
+      width: 8rem !important;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      color: var(--global-text-color-light);
+    }
+
+    em {
+      font-weight: 600;
+    }
+  }
+}
+
+// Shared bibliography
+#bibsearch {
+  color: var(--global-text-color);
+  background: var(--global-bg-color);
+  border: 1px solid var(--global-divider-color);
+  border-radius: 2px;
+  box-shadow: none;
+  margin: 0;
+
+  &::placeholder {
+    color: var(--global-text-color-light);
+    opacity: 1;
+  }
+}
+
+.publications {
+  h2.bibliography {
+    text-align: left;
+    margin: 2rem 0 1rem;
+    font-size: 2rem;
+    color: var(--field);
+    border: 0;
+    padding: 0;
+  }
+
+  ol.bibliography {
+    margin-bottom: 0;
+
+    li {
+      margin: 0 0 1.8rem;
+    }
+
+    .col-sm-10 {
+      max-width: 100%;
+      flex: 0 0 100%;
+      min-width: 0;
+    }
+
+    li .title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--heading);
+      text-wrap: pretty;
+      margin-bottom: 0.25rem;
+    }
+
+    .author,
+    .periodical {
+      font-size: 1rem;
+      color: var(--global-text-color-light);
+      text-wrap: pretty;
+    }
+
+    li .author > em {
+      font-weight: 700;
+      border: 0;
+    }
+
+    .periodical em {
+      font-weight: 600;
+      color: var(--global-text-color);
+    }
+
+    li .links,
+    li .badges {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: middle;
+      gap: 1rem;
+      padding: 0;
+      margin: 0.2rem 0.85rem 0 0;
+    }
+
+    // Keep white citation counts legible against the blue badge.
+    li .badges img {
+      filter: brightness(0.76) contrast(1.95) saturate(0.8);
+    }
+
+    li .links a.btn {
+      margin: 0;
+      padding: 0.25rem 0;
+      border: 0;
+      color: var(--global-theme-color);
+      text-decoration: underline 1px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+
+      &:hover {
+        color: var(--global-hover-color);
+      }
+    }
+
+    li .hidden,
+    li .hidden.open {
+      transition: none;
+    }
+
+    li .hidden pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      text-align: left;
+      background-color: var(--global-code-bg-color);
+
+      span {
+        color: var(--global-text-color);
+      }
+
+      .nc,
+      .na {
+        color: var(--global-theme-color);
+        font-weight: 600;
+      }
+    }
+  }
+}
+
+@media (max-width: 959px) {
+  .appointments li {
+    flex-direction: column;
+    gap: 0.05rem;
+  }
+
+  .news {
+    --news-height: 18rem;
+  }
+
+  .profile.float-right {
+    margin-top: -3rem;
+  }
+
+  .desc {
+    text-wrap: balance;
+  }
+
+  .post:has(.profile) {
+    grid-template-columns: 9.5rem minmax(0, 1fr) 25%;
+  }
+
+  .post article h2:not(.bibliography) {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 759px) {
+  body.fixed-top-nav {
+    --scene: var(--small-landscape);
+  }
+
+  body:has(.profile) {
+    --banner-height: 42vw;
+  }
+
+  .post:has(.profile) {
+    grid-template-columns: minmax(0, 1fr) min(30vw, 10rem);
+
+    .post-header {
+      padding-right: 0.85rem;
+    }
+
+    .post-title {
+      font-size: clamp(1.8rem, 8.7vw, 2.6rem);
+    }
+
+    .desc {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    .profile {
+      grid-row: 1;
+      margin: -3rem 0 0;
+
+      img {
+        border-width: 4px;
+      }
+
+      .more-info {
+        font-size: 1rem;
+      }
+    }
+
+    .bio {
+      grid-column: 1 / -1;
+      padding: 0;
+      margin: 1.25rem 0;
+    }
+  }
+
+  .post article:has(> h2 + ul) {
+    display: block;
+  }
+
+  .post article h2:not(.bibliography) {
+    grid-column: 1 / -1;
+    padding: 1.1rem 0 0.8rem;
+    font-size: 1.7rem;
+
+    + * {
+      grid-column: 1 / -1;
+      padding: 0 0 1rem;
+    }
+  }
+
+  .navbar-brand.social,
+  .navbar-nav {
+    gap: 0.25rem;
+  }
+
+  .navbar.navbar-light {
+    font-size: 0.9rem;
+
+    .navbar-brand {
+      margin-right: 0;
+    }
+
+    .navbar-brand.title {
+      font-size: 1.1rem;
+    }
+
+    .nav-link {
+      padding-inline: 0.2rem;
+    }
+  }
+}
+
+@media (max-width: 575px) {
+  body.fixed-top-nav {
+    --banner-height: 7rem;
+    --painting-height: 22rem;
+  }
+
+  body:has(.profile) {
+    --banner-height: calc(42vw + 2.5rem);
+    --painting-height: 42vw;
+    --sky-size: 100% 5rem, 100% var(--painting-height);
+    --sky: linear-gradient(var(--sky-top) 2.5rem, transparent 4.75rem), var(--scene);
+
+    > header::before,
+    .navbar.navbar-light {
+      background-position: center top, center 2.5rem;
+    }
+  }
+
+  .navbar.navbar-light {
+    font-size: 1rem;
+
+    &:has([aria-expanded="true"]) {
+      background: var(--global-bg-color);
+      padding-bottom: 1.5rem;
+      box-shadow: 0 0.5rem 1rem rgba(5, 28, 53, 0.14);
+    }
+
+    .nav-link {
+      padding-block: 0.5rem;
+    }
+  }
+
+  .news .table {
+    th,
+    td {
+      display: block;
+      padding-right: 0.5rem;
+    }
+
+    th {
+      padding-bottom: 0.1rem;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  html.transition,
+  html body,
+  html body *,
+  html.transition body,
+  html.transition *,
+  html.transition *::before,
+  html.transition *::after {
+    transition-duration: 0s !important;
+    scroll-behavior: auto;
   }
 }

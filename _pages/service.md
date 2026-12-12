@@ -7,19 +7,19 @@ nav: true
 nav_order: 2
 ---
 
-#### Conference Program Committee / Reviewer
+## Conference Program Committee / Reviewer
 
-- **2027**: AAAI
-- **2026**: ICML (Gold Reviewer), NeurIPS, ICLR, AAAI, CIKM, ICWSM, CHIL, IJCNN
-- **2025**: ICLR, CIKM, ICWSM, CHIL, IJCNN, LOG
+- **2027:** AAAI
+- **2026:** ICML (Gold Reviewer), NeurIPS, ICLR, AAAI, CIKM, ICWSM, CHIL, IJCNN
+- **2025:** ICLR, CIKM, ICWSM, CHIL, IJCNN, LOG
 
-#### Workshop Reviewer
+## Workshop Reviewer
 
-- **2026**: AAAI Workshop
-- **2025**: NeurIPS Workshop on Continual and Online Machine Learning (COML)
-- **2024**: NeurIPS Workshop on Foundation Models for Science (FM4Science)
+- **2026:** AAAI Workshop
+- **2025:** NeurIPS Workshop on Continual and Online Machine Learning (COML)
+- **2024:** NeurIPS Workshop on Foundation Models for Science (FM4Science)
 
-#### Journal Reviewer
+## Journal Reviewer
 
 - Transactions on Machine Learning Research (TMLR)
 - Scientific Reports
