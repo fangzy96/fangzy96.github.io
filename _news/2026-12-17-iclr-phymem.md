@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-[PhyMem: Retrieved Predictive Memories for Physically Plausible Video Generation](https://openreview.net/forum?id=ugQBs0hXdx) is accepted to *ICLR 2027*.
+PhyMem: Retrieved Predictive Memories for Physically Plausible Video Generation is accepted to *ICLR 2027*.
