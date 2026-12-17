@@ -2,6 +2,10 @@
   url: https://icml.cc/
   color: "#b31b1b"
 
+"ICLR":
+  url: https://iclr.cc/
+  color: "#4b2e83"
+
 "KDD":
   url: https://kdd.org/
   color: "#0b5394"
