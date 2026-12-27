@@ -1,12 +1,16 @@
 metadata:
-  last_updated: '2026-12-17'
+  last_updated: '2026-12-26'
 papers:
+  5wYTZt0AAAAJ:ipzZ9siozwsC:
+    citations: 0
+    title: 'PhyMem: Retrieved Predictive Memories for Physically Plausible Video Generation'
+    year: '2026'
   5wYTZt0AAAAJ:uc_IGeMz5qoC:
     citations: 1
     title: 'PersonaAgent: Retrieval-Augmented Transaction Anomaly Scoring with Refreshable Multi-Entity Persona Memory'
     year: '2026'
   5wYTZt0AAAAJ:yB1At4FlUx8C:
-    citations: 3
+    citations: 5
     title: 'Latent-MOPD: Latent Multi-Teacher On-Policy Distillation'
     year: '2026'
   5wYTZt0AAAAJ:nrtMV_XWKgEC:
@@ -14,7 +18,7 @@ papers:
     title: 'PR-OPD: Privileged Representation On-policy Self-Distillation for Agentic Reinforcement Learning'
     year: '2026'
   5wYTZt0AAAAJ:9Nmd_mFXekcC:
-    citations: 4
+    citations: 6
     title: 'LastOPD: Taming Collapse in Latent On-Policy Distillation'
     year: '2026'
   5wYTZt0AAAAJ:uJ-U7cs_P_0C:
@@ -34,7 +38,7 @@ papers:
     title: 'A Novel Wearables-Based Sleep Quality Index to Quantify Postoperative Sleep Quality'
     year: '2026'
   5wYTZt0AAAAJ:fQNAKQ3IYiAC:
-    citations: 3
+    citations: 4
     title: 'Dataset-Level Metrics Attenuate Non-Determinism: A Fine-Grained Non-Determinism Evaluation in Diffusion Language Models'
     year: '2026'
   5wYTZt0AAAAJ:LPZeul_q3PIC:
@@ -66,7 +70,7 @@ papers:
     title: 'Understanding and mitigating memorization in diffusion models for tabular data'
     year: '2025'
   5wYTZt0AAAAJ:uWQEDVKXjbEC:
-    citations: 19
+    citations: 20
     title: 'Recent developments in gnns for drug discovery'
     year: '2025'
   5wYTZt0AAAAJ:d1gkVwhDpl0C:
@@ -74,6 +78,6 @@ papers:
     title: 'Detection of opioid users from Reddit posts via an attention-based bidirectional recurrent neural network'
     year: '2024'
   5wYTZt0AAAAJ:u-x6o8ySG0sC:
-    citations: 32
+    citations: 33
     title: 'A pilot study using machine learning algorithms and wearable technology for the early detection of postoperative complications after cardiothoracic surgery'
     year: '2024'
