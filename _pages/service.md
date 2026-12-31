@@ -24,7 +24,9 @@ nav_order: 2
 - Transactions on Machine Learning Research (TMLR)
 - Scientific Reports
 - Journal of Medical Systems
+- Discover Applied Sciences
 - Journal of Cardiothoracic Surgery
+- The Cardiothoracic Surgeon
 - Perioperative Medicine
 - BMC Anesthesiology
 - BMC Health Services Research
